@@ -1,0 +1,20 @@
+PRINT menu
+GET openingAmount
+GET monthlyDeposit
+GET annualInterest
+GET numYears
+
+// without monthly deposit
+FOR year IN numYears:
+    FOR month IN year:
+        interestAccrued += (openingAmount + monthlyDeposit) * (( annualInterest / 100) / 12)
+        currentTotal += monthlyDeposit + interestAccrued
+    PRINT year, currentTotal, interestAccrued
+
+// with monthly deposit
+FOR year IN numYears:
+    FOR month IN year:
+        interestAccrued += (openingAmount + monthlyDeposit) * (( annualInterest / 100) / 12)
+        currentTotal += monthlyDeposit + interestAccrued
+    PRINT year, currentTotal, interestAccrued
+
