@@ -1,22 +1,14 @@
 #include <iostream>
 #include <iomanip>
 #include "account.h"
+#include "ui.h"
 
 int main() {
 
-    double initialDeposit;
-    double monthlyDeposit;
-    double interestRate;
-    int years;
-
-    std::cout << "Initial Investment Amount: $";
-    std::cin >> initialDeposit;
-    std::cout << "Monthly Deposit: $";
-    std::cin >> monthlyDeposit;
-    std::cout << "Annual Interest: %";
-    std::cin >> interestRate;
-    std::cout << "Number of Years: ";
-    std::cin >> years;
+    double initialDeposit = inputDouble("Initial Investment Amount: $");
+    double monthlyDeposit = inputDouble("Monthly Deposit: $");
+    double interestRate = inputDouble("Annual Interest: %");
+    double years = inputDouble("Number of Years: ");
     
     // without monthly deposit
     Account noDepositAccount(initialDeposit, interestRate, 0, years);
