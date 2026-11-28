@@ -1,5 +1,6 @@
 #include "account.h"
 
+
 // Constructor
 Account::Account(double t_investmentAmount, double t_interestRate, double t_monthlyDeposit) {
     setBalance(t_investmentAmount);
@@ -31,13 +32,15 @@ double Account::getMonthlyDeposit() {
 
 // Functions
 double Account::compound() {
+    const int MONTHSINYEAR = 12;
+
     double newBalance = getBalance();
     double monthlyDeposit = getMonthlyDeposit();
     double rate = getRate();
     // compounds monthly for one year
     for (int i = 0; i < 12; i++) {
         newBalance += monthlyDeposit;
-        newBalance += (newBalance * ((rate / 100.00) / 12.00));
+        newBalance += (newBalance * ((rate / 100.00) / MONTHSINYEAR));
     }
     return newBalance;
 }
