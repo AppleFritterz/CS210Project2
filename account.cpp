@@ -1,11 +1,10 @@
 #include "account.h"
 
 // Constructor
-Account::Account(double t_investmentAmount, double t_interestRate, double t_monthlyDeposit, int t_length) {
+Account::Account(double t_investmentAmount, double t_interestRate, double t_monthlyDeposit) {
     setBalance(t_investmentAmount);
     setRate(t_interestRate);
     setMonthlyDeposit(t_monthlyDeposit);
-    setLength(t_length);
 }
 
 // Setters
@@ -18,9 +17,6 @@ void Account::setRate(double t_interestRate) {
 void Account::setMonthlyDeposit(double t_monthlyDeposit) {
     m_monthlyDeposit = t_monthlyDeposit;
 }
-void Account::setLength(int t_length) {
-    m_length = t_length;
-}
 
 // Getters
 double Account::getBalance() {
@@ -31,9 +27,6 @@ double Account::getRate() {
 }
 double Account::getMonthlyDeposit() {
     return m_monthlyDeposit;
-}
-int Account::getLength() {
-    return m_length;
 }
 
 // Functions
